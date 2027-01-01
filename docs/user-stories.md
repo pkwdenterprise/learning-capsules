@@ -1,27 +1,53 @@
 # User stories
 
-**Status:** first draft, January 1, 2027, for review
+**Status:** second draft, January 1, 2027, for review. This draft makes "any subject, any exam" a key requirement.
 
 A learning app with a human mentor. A student gets one short module, a "capsule", at a time and takes a one-minute quiz after it. The result decides the next capsule. A parent or tutor can join, see how it's going and steer.
 
 It is modeled on [The Goodnight Minute](https://github.com/pkwdenterprise/goodnight-minute): one small web app, reminders as notifications, no app store, and as little stored about people as possible.
 
+## Key requirement: any subject, any exam
+
+**The app must grow from one AP subject to many kinds of course, such as the SAT or India's UPSC Civil Services exam, without being rebuilt.** If a design choice makes that harder, we choose differently, even in the first release.
+
+In practice:
+
+1. **A course is content, not code.** Its topics, capsules, quizzes, dates, marking, languages and wording live in its own files. Adding a course of a kind the app already supports needs no change to the program.
+2. **Nothing in the program assumes AP.** No AP names, dates, scores or rules in the code, the database or the shared pages.
+3. **New abilities are shared.** When a course needs something new, such as typed answers, it's built once for every course to use.
+4. **We prove it early.** A tiny second course, unlike AP, runs in our tests from the first release (story C2).
+
+The courses we have in mind differ in ways that matter:
+
+| | AP subject | SAT | UPSC Civil Services |
+|---|---|---|---|
+| What is studied | One subject | Skills: reading, writing, math | Many subjects, plus current events [5] |
+| Exam dates | One main date a year [2] | Several a year, chosen by the student [6] | Once a year, in stages: Prelims, Mains, interview [5] |
+| Answers | Multiple choice and written, in most subjects | Multiple choice, and some typed answers in math [7] | Multiple choice in Prelims, written in Mains [5] |
+| Wrong answers | No penalty | No penalty | Lose a third of the question's marks in Prelims [5] |
+| Language | English, for most subjects | English | Hindi and English in Prelims [5] |
+| Students | Mostly teenagers | Mostly teenagers | Adults |
+| Likely mentor | Parent or tutor | Parent or tutor | Coach, or someone who has passed |
+
+We don't build all of this now. The first release has one real course, but the way courses are stored leaves room for every row above.
+
 ## Who it's for
 
 | Person | What they want |
 |---|---|
-| **Student** | To get ready for an AP exam in spare minutes, on a bus or a train, without planning what to study |
+| **Student** | To get ready for an exam in spare minutes, on a bus or a train, without planning what to study |
 | **Parent** | To help without hovering, even if they don't know the subject |
-| **Tutor** | To see where each student is stuck before a session, and set work between sessions |
+| **Tutor or coach** | To see where each student is stuck before a session, and set work between sessions |
 | **Operator** | To run it cheaply, publish correct content and hold very little personal data |
 
-"Mentor" below means a parent or a tutor. Both get the same tools.
+"Mentor" below means a parent, tutor, coach or anyone else the student accepts. All get the same tools.
 
 ## Words we use
 
+- **Course:** everything for one exam or subject, such as AP U.S. History or the SAT. It can have stages, such as Prelims and Mains.
 - **Capsule:** one idea, readable in about three minutes, with its source credited.
 - **Quiz:** about three questions that take one minute, right after the capsule.
-- **Topic:** the part of the course a capsule belongs to. Each capsule has one.
+- **Topic:** the part of a course a capsule belongs to. Each capsule has one. Courses with many subjects group their topics.
 - **Progress:** for each topic, one of *new*, *learning*, *shaky* or *solid*.
 
 ## Priorities
@@ -76,6 +102,7 @@ As a student, I want a quick check after each capsule, so I know whether it stuc
 - About three questions, with a one-minute guide. Running out of time doesn't throw away my answers.
 - After each answer I see whether it was right, and why.
 - I can skip the quiz. A skip isn't scored as a wrong answer.
+- The kinds of question, and whether wrong answers cost marks, come from the course.
 
 ### S7. Get the right next capsule (Now)
 As a student, I want the app to choose what's next from how I did, so I don't waste time.
@@ -89,6 +116,7 @@ As a student, I want the app to choose what's next from how I did, so I don't wa
 
 - A capsule my mentor assigned comes first.
 - The app tells me in one line why I got this one.
+- These rules are the same for every course. A course can adjust the numbers, such as how soon a topic returns.
 - Fixed rules decide, so the same results always give the same next capsule.
 
 ### S8. Get more capsules (Now)
@@ -100,16 +128,17 @@ As a student, I want more than one a day when I have time.
 ### S9. Speed up before the exam (Now)
 As a student, I want the pace to rise as the exam gets closer.
 
-- The app knows the exam date for my subject.
+- The course lists its exam dates. If there are several, I pick mine and can change it.
+- If I have no date, the pace stays as I set it.
 - As it gets close, the app offers a faster pace with more review. It changes only if I say yes.
 - I can go back to the slower pace at any time.
-- After the exam, reminders stop.
+- After the exam, reminders stop. If the course has another stage, the app offers it.
 
 ### S10. See how I'm doing (Now)
 As a student, I want a simple view of what's solid and what's shaky.
 
 - Each topic shows as new, learning, shaky or solid.
-- No rankings against other students, and no predicted AP score.
+- No rankings against other students, and no predicted exam score.
 
 ### S11. Miss a few days without guilt (Now)
 As a student, I want to come back after a break without a pile waiting.
@@ -186,9 +215,9 @@ As a student or parent, I want a plain answer about what the app stores.
 |---|---|
 | A random ID | Name, email, phone number or school |
 | The address for sending notifications, encrypted and stored apart from activity | Location |
-| Time zone, reminder times and subject | Date of birth |
+| Time zone, country, reminder times, courses and exam date | Date of birth |
 | Capsules done, quiz results and topic progress | What else is on the phone |
-| Who is connected to whom, by random ID, and that the student said they are 13 or over | Ads, trackers or visitor IDs |
+| Who is connected to whom, by random ID, and that the student said they are old enough | Ads, trackers or visitor IDs |
 
 - The student can add a nickname so a mentor can tell students apart. The app asks them not to use their full name.
 
@@ -206,10 +235,11 @@ As a student, I want to erase my information myself.
 - It removes my progress, connections and notification address.
 
 ### P4. Keep younger children out of the first release (Now)
-As the operator, I want the app to be for students 13 and over, so we don't collect information from younger children by accident.
+As the operator, I want the first release to be for students in the US who are 13 or over, so we don't collect information from younger children by accident.
 
+- The minimum age is a setting for each country, because the rules differ (story C8).
 - The app asks for an age range before it stores anything, and doesn't push people toward an answer.
-- Anyone under 13 can't turn on reminders or connect to a mentor, and nothing about them is stored.
+- Anyone under the minimum age can't turn on reminders or connect to a mentor, and nothing about them is stored.
 
 ### P5. Be free for a month, with no surprises (Now)
 As a student or parent, I want to try it free, with no card.
@@ -218,7 +248,66 @@ As a student or parent, I want to try it free, with no card.
 - It never turns into a paid plan by itself.
 - The app says clearly when the month ends and what happens to progress.
 
-## 5. Content and running it
+## 5. Many courses
+
+These stories carry the key requirement above.
+
+### C1. Add a course without changing the program (Now)
+As the operator, I want to add a course by adding files, so each new one is a content job.
+
+- A course's files hold its name, country, languages, stages, exam dates, topics and which topics build on others, marking, capsules, quizzes and sources.
+- The app checks the files and says plainly what is missing or wrong before a course can go live.
+- Each course has its own link, name and disclaimer, such as who owns the exam's name.
+- Correcting a course doesn't affect another course, or anyone's progress.
+
+### C2. Prove it with a second course (Now)
+As the operator, I want a tiny course that is nothing like AP in our tests, so we notice at once if the program starts assuming AP.
+
+- It's made up, has about six capsules, and is never shown to students.
+- It has two stages, several exam dates, a penalty for wrong answers and two languages.
+- The whole path runs on it: capsule, quiz, next capsule, mentor view, assignment.
+- A release can't go out if it fails.
+
+### C3. Use the kinds of question an exam uses (Now for multiple choice, Next for the rest)
+As a student, I want quizzes that feel like my exam.
+
+- **Now:** multiple choice, with marking set by the course.
+- **Next:** typed answers, such as a number in SAT math, and questions about a short passage, chart or formula.
+- **Later:** short written answers, as in UPSC Mains. I compare mine with a model answer, or my mentor reads it. The app doesn't grade it.
+
+### C4. Take more than one course (Next)
+As a student, I want to study for two exams at once, such as an AP subject and the SAT.
+
+- I still get one plan for the day, not one pile for each course.
+- If both exams are close, the nearer one comes first, and I can change that.
+- My mentor sees only the courses I've shared with them.
+
+### C5. Study in my language (Next)
+As a student, I want capsules in the language I'll take the exam in.
+
+- I can switch languages, and my progress stays.
+- From the first release, capsule text and the app's own wording are stored by language, even with only English.
+- A capsule with no translation says so and shows the original.
+
+### C6. Keep up with current events (Next)
+As a UPSC student, I want capsules on recent events that matter for my exam.
+
+- These capsules carry a date, and stop being sent once they're out of date.
+- They follow the same rules for sources and review as every other capsule.
+
+### C7. Reuse capsules between courses (Later)
+As the operator, I want one capsule to serve several courses where they overlap.
+
+- A capsule is written and corrected once, and each course decides where it fits.
+
+### C8. Follow each country's rules (before opening in a new country)
+As the operator, I want age, consent and privacy settings for each country, so a course can open there lawfully.
+
+- A course can't open in a country until its settings and privacy wording have been reviewed.
+- In India, rules taking effect in May 2027 treat everyone under 18 as a child [8]. They generally require a parent's verified consent and restrict tracking children's behavior, with some exceptions for education.
+- UPSC students are adults, which makes it a simpler first course for India than one for school students.
+
+## 6. Content and running it
 
 ### O1. Publish capsules from open sources (Now)
 As the operator, I want every capsule to come from material we're allowed to use.
@@ -226,7 +315,7 @@ As the operator, I want every capsule to come from material we're allowed to use
 - Each capsule records its source, link, license and what we changed.
 - A capsule can't be published without them.
 - Material marked for non-commercial use is flagged, so it can be kept out of a paid version.
-- No questions are copied from College Board exams.
+- No questions are copied from real exams unless their owner allows it.
 
 ### O2. Check capsules before students see them (Now)
 As the operator, I want a person to approve each capsule and quiz.
@@ -249,32 +338,29 @@ As the operator, I want the same setup, so there's nothing new to look after.
 - Vercel with Neon Postgres when live, and SQLite for trying it on a laptop.
 - One command starts it locally, with a pretend phone and a way to skip ahead in time.
 
-### O5. Add a second subject (Later)
-As the operator, I want to add another AP subject without changing the program.
-
-- A subject is its topics, capsules, quizzes and exam date.
-
 ---
 
 ## First release
 
-The **Now** stories, for one subject. It's ready when:
+The **Now** stories, for one real course. It's ready when:
 
 1. A new student can go from a link to a finished quiz with nothing to install or sign up for.
 2. A reminder arrives the next day with a capsule chosen from that quiz.
 3. A parent can connect, see progress and assign a capsule, and the student gets it next.
 4. Either of them can disconnect, and the student can delete everything.
+5. The made-up second course passes the same path with no change to the program.
 
-**Not in the first release:** open chat, video, AI tutoring, school or class accounts, leaderboards, payments, and students under 13.
+**Not in the first release:** open chat, video, AI tutoring, school or class accounts, leaderboards, payments, students under 13, a second real course, and countries outside the US.
 
 ## To decide
 
-1. **Which subject first?** Suggested: **AP U.S. History.** It had 516,738 test takers in 2025 [1], and many of its original documents are in the public domain, so they can stay if the app becomes paid. The 2027 exam is on Friday, May 7 [2]. One capsule a day from today is about 126 capsules.
+1. **Which course first?** Suggested: **AP U.S. History.** It had 516,738 test takers in 2025 [1], and many of its original documents are in the public domain, so they can stay if the app becomes paid. The 2027 exam is on Friday, May 7 [2]. One capsule a day from today is about 126 capsules.
 2. **Free material or a paid app?** OpenStax, the best-known source of free textbooks, now licenses its books for non-commercial use and asks for permission otherwise [3]. Before charging, we need that permission, or capsules written from public domain and commercially usable sources. Deciding now avoids rewriting them later.
 3. **What does "free for a month" mean?** These stories assume one month from each student's first reminder. The Goodnight Minute uses fixed dates for everyone. What follows, and who pays, is open.
 4. **Is 13 the right minimum age?** U.S. rules require a parent's verified consent before collecting personal information from children under 13 [4]. Some states add protections for teenagers. The Goodnight Minute is for adults only, so its privacy policy and terms can't be reused as they are. Have a lawyer check this before launch.
 5. **Should a parent need the student's agreement?** These stories say yes, for parents and tutors alike.
-6. **What's the name?** `learning-capsules` is a working name. "AP" is a College Board trademark, so it shouldn't be part of the product's name, and the site should say that College Board doesn't endorse it.
+6. **What's the name?** `learning-capsules` is a working name. "AP" is a College Board trademark, so it shouldn't be part of the product's name, and the site should say that College Board doesn't endorse it. Since the app will cover other exams too, the name shouldn't suggest AP, one country or one age group.
+7. **Which course second?** Suggested: **SAT.** It has the same students, country and mentors as AP, so it mostly tests new kinds of question. UPSC would test languages, stages and a new country all at once.
 
 ## Sources
 
@@ -284,3 +370,7 @@ Checked January 1, 2027.
 2. [College Board: 2027 AP Exam dates](https://apstudents.collegeboard.org/exam-dates)
 3. [OpenStax: licensing information](https://help.openstax.org/s/article/Licensing-information-of-OpenStax-textbooks)
 4. [Federal Register: Children's Online Privacy Protection Rule](https://www.federalregister.gov/documents/2025/04/22/2025-05904/childrens-online-privacy-protection-rule)
+5. Union Public Service Commission exam pattern, from secondary sources: [Careers360](https://competition.careers360.com/articles/upsc-cse-2027), [PW OnlyIAS](https://pwonlyias.com/upsc-cse-2027/). Check against the official notice on upsc.gov.in, expected January 13, 2027, before building the course.
+6. [College Board: SAT dates and deadlines](https://satsuite.collegeboard.org/sat/dates-deadlines)
+7. [Testbook: SAT exam](https://testbook.com/en-us/sat-exam) (secondary source)
+8. India's Digital Personal Data Protection Rules, 2025, from secondary sources: [DPDPA.com](https://www.dpdpa.com/cdpo/module-07.html), [India Briefing](https://www.india-briefing.com/news/dpdp-rules-2025-india-data-protection-law-compliance-40769.html). Have a lawyer confirm.
