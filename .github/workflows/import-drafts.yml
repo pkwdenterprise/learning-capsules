@@ -1,0 +1,46 @@
+# Copies new drafts from S3 into a pull request for the teacher to review.
+# Files already in the repo are never changed.
+name: Import drafts
+
+on:
+  workflow_dispatch:
+    inputs:
+      course:
+        description: Course folder
+        default: ap-psychology
+        required: true
+      set:
+        description: Set of drafts
+        default: main
+        required: true
+
+permissions:
+  contents: write
+  pull-requests: write
+  id-token: write # signs in to AWS without a stored key
+
+concurrency: import-drafts
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    env:
+      COURSE: ${{ inputs.course }}
+      SET: ${{ inputs.set }}
+      BUCKET: ${{ vars.CONTENT_BUCKET }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+      - uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: ${{ vars.AWS_IMPORT_ROLE }}
+          aws-region: ${{ vars.AWS_REGION }}
+      - name: Download
+        run: |
+          [[ "$COURSE" =~ ^[a-z0-9-]+$ && "$SET" =~ ^[a-z0-9-]+$ ]] || { echo "::error::Use lower-case letters, digits and dashes."; exit 1; }
+          aws s3 sync "s3://$BUCKET/drafts/$COURSE/$SET" "$RUNNER_TEMP/drafts" --exclude '*' --include 'unit-*/*.md' --only-show-errors
+      - name: Open a pull request
+        run: bash scripts/import-drafts.sh "$RUNNER_TEMP/drafts" "$COURSE" "$SET"

@@ -18,3 +18,7 @@ To correct something, open the file on GitHub, press the pencil and edit it, or 
 ## Checking the files
 
 `go run ./cmd/checkcontent` finds missing parts, questions without exactly one right answer, and terms that College Board says aren't on the exam (`not-on-exam.txt`). It also shows how much is written. It can't tell whether a fact is true. That's the teacher's job.
+
+## Where new drafts come from
+
+[capsule-generator](https://github.com/pkwdenterprise/capsule-generator) writes drafts to S3. To bring them here, open *Actions > Import drafts > Run workflow* on GitHub. It opens a pull request with only the subtopics that aren't here yet, so corrections are never overwritten. The app uses the files in this repo, not the drafts on S3.
