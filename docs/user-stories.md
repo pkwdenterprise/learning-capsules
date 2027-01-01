@@ -1,6 +1,6 @@
 # User stories
 
-**Status:** third draft, January 1, 2027, for review. It has two key requirements: any subject, any exam, and a level that adapts to each student.
+**Status:** fourth draft, January 1, 2027, for review. The [MVP definition](mvp.md) says what the first release must contain. These stories rest on two key requirements: any subject, any exam, and a level that adapts to each student.
 
 A learning app with a human mentor. A student gets one short module, a "capsule", at a time and takes a one-minute quiz after it. The result decides the next capsule. A parent or tutor can join, see how it's going and steer.
 
@@ -33,7 +33,7 @@ We don't build all of this now. The first release has one real course, but the w
 
 ## Key requirement 2: it adapts to the student
 
-**Each student works at the level that suits them, topic by topic.** When something is easy, the app moves up to a harder level. When something is hard, it stays on the same topic and level, and goes down a level if that's what the student needs. Nobody is rushed past something they haven't understood, or held back on something they know.
+**Each student works at the level that suits them, topic by topic.** When something is easy, the app moves up to a harder level. When something is hard, it stays on the same subtopic and level, and goes down a level if that's what the student needs. Nobody is rushed past something they haven't understood, or held back on something they know.
 
 Story S7 has the rules. They work the same way in every course.
 
@@ -50,12 +50,12 @@ Story S7 has the rules. They work the same way in every course.
 
 ## Words we use
 
-- **Course:** everything for one exam or subject, such as AP U.S. History or the SAT. It can have stages, such as Prelims and Mains.
-- **Capsule:** one idea, readable in about three minutes, with its source credited.
+- **Course:** everything for one exam or subject, such as AP Psychology or the SAT. It can have stages, such as Prelims and Mains.
+- **Capsule:** one subtopic taught at one level, readable in about three minutes, with its source credited. It includes a second explanation for another try.
 - **Quiz:** about three questions that take one minute, right after the capsule.
-- **Topic:** the part of a course a capsule belongs to. Each capsule has one. Courses with many subjects group their topics.
-- **Level:** how hard a capsule and its quiz are. There are three: *basics*, *standard* and *exam level*. A student has a level for each topic, so they can be at exam level in one and basics in another.
-- **Progress:** for each topic, one of *new*, *learning*, *shaky* or *solid*. A topic is solid once the student does well at its top level.
+- **Unit, topic, subtopic:** how a course is divided. A unit holds topics, and a topic holds subtopics. A subtopic is one idea, small enough for one capsule. A small course can leave out units or subtopics.
+- **Level:** how hard a capsule and its quiz are. There are three: *basics*, *standard* and *exam level*. A student has a level for each topic, and carries it from one subtopic to the next. They can be at exam level in one topic and basics in another.
+- **Progress:** for each topic, one of *new*, *learning*, *shaky* or *solid*. A topic is solid once every subtopic has gone well at *standard* or higher, and a mixed review of the topic goes well at *exam level*.
 
 ## Priorities
 
@@ -116,16 +116,17 @@ As a student, I want the next capsule to match how I'm doing, so it's never too 
 
 | How the quiz went | What comes next |
 |---|---|
-| All right | The same topic, one level up |
-| All right at the top level | The topic is solid. A new topic starts, and this one returns later for a quick review |
-| Some or most wrong | The same topic and level, explained a different way |
-| Most wrong twice in a row | The same topic, one level down |
-| Most wrong twice in a row at the lowest level | The earlier topic this one builds on, then back here |
+| All right | The next subtopic, one level up. At exam level, it stays there |
+| Any wrong, first try | The same subtopic and level, explained a different way, with new questions |
+| Most right, second try | The next subtopic, same level |
+| Most wrong, second try | The same subtopic, one level down |
+| Most wrong, second try, at the lowest level | An earlier subtopic this one builds on, then back here |
 | Skipped or not finished | Nothing changes. The level stays as it was |
 
+- Every subtopic gets covered. One finished at *basics* comes back later at *standard*.
+- After a topic's last subtopic, a one-minute review mixes questions from all of them. If it goes badly, the weakest subtopics reopen.
 - A new topic starts at *standard*. It starts at *exam level* if my last two topics went easily, or at *basics* if they were hard.
-- If I get a review wrong, the topic reopens at the level below.
-- If I'm still stuck after three capsules on one topic and level, the app offers a break from it, and my mentor can see that it's stuck.
+- If I go back to an earlier subtopic and still can't do this one, the app moves on, marks it as stuck and returns to it later. My mentor can see that.
 - I can say "too easy" or "too hard" after any capsule. The next one moves one level that way.
 - A capsule my mentor assigned comes first, and its quiz counts like any other.
 - The app tells me in one line why I got this one. Stepping down is worded as a different way in, not a failure.
@@ -151,7 +152,7 @@ As a student, I want the pace to rise as the exam gets closer.
 ### S10. See how I'm doing (Now)
 As a student, I want a simple view of what's solid and what's shaky.
 
-- Each topic shows as new, learning, shaky or solid, with its level.
+- Each topic shows as new, learning, shaky or solid, with its level. I can open a topic to see its subtopics.
 - No rankings against other students, and no predicted exam score.
 
 ### S11. Miss a few days without guilt (Now)
@@ -180,7 +181,7 @@ As a mentor, I want a one-screen summary, so I know where to help.
 ### M3. Assign a capsule (Now)
 As a mentor, I want to choose what comes next, so the work matches what we're doing together.
 
-- I can browse by topic and level, and read any capsule and quiz before assigning it.
+- I can browse by topic, subtopic and level, and read any capsule and quiz before assigning it.
 - The student gets it next, marked as coming from me.
 - I can see whether it was done and how it went, and take it back if it hasn't been started.
 
@@ -270,18 +271,18 @@ These stories carry the key requirement above.
 ### C1. Add a course without changing the program (Now)
 As the operator, I want to add a course by adding files, so each new one is a content job.
 
-- A course's files hold its name, country, languages, stages, exam dates, topics, which topics build on others, levels, marking, capsules, quizzes and sources.
+- A course's files hold its name, country, languages, stages, exam dates, units, topics, subtopics, which ones build on others, levels, marking, capsules, quizzes and sources.
 - The app checks the files and says plainly what is missing or wrong before a course can go live.
 - Each course has its own link, name and disclaimer, such as who owns the exam's name.
-- The check also looks for gaps: every topic needs at least two capsules at each level, so a student can stay on a level without repeating one.
+- The check also looks for gaps: every subtopic needs a capsule at each level, each with two explanations and two quizzes.
 - Correcting a course doesn't affect another course, or anyone's progress.
 
 ### C2. Prove it with a second course (Now)
 As the operator, I want a tiny course that is nothing like AP in our tests, so we notice at once if the program starts assuming AP.
 
-- It's made up, has two short topics with capsules at all three levels, and is never shown to students.
+- It's made up, has two short topics, one of them with subtopics, and capsules at all three levels. It's never shown to students.
 - It has two stages, several exam dates, a penalty for wrong answers and two languages.
-- Pretend students run through it: one who finds it easy, one who finds it hard and one who is mixed. Each must end up at the right level.
+- Pretend students run through it: one who finds it easy, one who finds it hard and one who is mixed. Each must end up at the right level, with every subtopic covered.
 - The whole path runs on it: capsule, quiz, next capsule, mentor view, assignment.
 - A release can't go out if it fails.
 
@@ -359,32 +360,23 @@ As the operator, I want the same setup, so there's nothing new to look after.
 
 ## First release
 
-The **Now** stories, for one real course. It's ready when:
-
-1. A new student can go from a link to a finished quiz with nothing to install or sign up for.
-2. A reminder arrives the next day with a capsule chosen from that quiz. A student who finds it easy moves up, and one who finds it hard stays or steps down.
-3. A parent can connect, see progress and assign a capsule, and the student gets it next.
-4. Either of them can disconnect, and the student can delete everything.
-5. The made-up second course passes the same path with no change to the program.
-
-**Not in the first release:** open chat, video, AI tutoring, school or class accounts, leaderboards, payments, students under 13, a second real course, and countries outside the US.
+The first release, or MVP, is the **Now** stories with one complete subject: every topic and subtopic, at every level. The [MVP definition](mvp.md) says exactly what that includes, what it leaves out and when it's ready.
 
 ## To decide
 
-1. **Which course first?** Suggested: **AP U.S. History.** It had 516,738 test takers in 2025 [1], and many of its original documents are in the public domain, so they can stay if the app becomes paid. The 2027 exam is on Friday, May 7 [2]. One capsule a day from today is about 126 capsules.
+1. **Which course first?** Now recommended: **AP Psychology**, in place of U.S. History. A complete subject is much smaller there: 35 topics, not 105. The [MVP definition](mvp.md) compares them.
 2. **Free material or a paid app?** OpenStax, the best-known source of free textbooks, now licenses its books for non-commercial use and asks for permission otherwise [3]. Before charging, we need that permission, or capsules written from public domain and commercially usable sources. Deciding now avoids rewriting them later.
 3. **What does "free for a month" mean?** These stories assume one month from each student's first reminder. The Goodnight Minute uses fixed dates for everyone. What follows, and who pays, is open.
 4. **Is 13 the right minimum age?** U.S. rules require a parent's verified consent before collecting personal information from children under 13 [4]. Some states add protections for teenagers. The Goodnight Minute is for adults only, so its privacy policy and terms can't be reused as they are. Have a lawyer check this before launch.
 5. **Should a parent need the student's agreement?** These stories say yes, for parents and tutors alike.
 6. **What's the name?** `learning-capsules` is a working name. "AP" is a College Board trademark, so it shouldn't be part of the product's name, and the site should say that College Board doesn't endorse it. Since the app will cover other exams too, the name shouldn't suggest AP, one country or one age group.
 7. **Which course second?** Suggested: **SAT.** It has the same students, country and mentors as AP, so it mostly tests new kinds of question. UPSC would test languages, stages and a new country all at once.
-8. **How many topics in the first release?** Levels multiply the writing: three levels with two capsules each is six capsules for every topic, so 20 topics need at least 120. Suggested: start with fewer topics, each complete at every level, and add more as they're reviewed.
 
 ## Sources
 
 Checked January 1, 2027.
 
-1. [College Board: AP United States History score distributions](https://apstudents.collegeboard.org/about-ap-scores/score-distributions/ap-united-states-history)
+1. Moved to the [MVP definition](mvp.md)
 2. [College Board: 2027 AP Exam dates](https://apstudents.collegeboard.org/exam-dates)
 3. [OpenStax: licensing information](https://help.openstax.org/s/article/Licensing-information-of-OpenStax-textbooks)
 4. [Federal Register: Children's Online Privacy Protection Rule](https://www.federalregister.gov/documents/2025/04/22/2025-05904/childrens-online-privacy-protection-rule)

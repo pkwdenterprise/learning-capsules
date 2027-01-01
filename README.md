@@ -5,4 +5,5 @@ It starts with one AP subject and is built to grow to any subject or exam, such 
 
 It adapts to each student: harder when a topic comes easily, and the same level or a step down when it doesn't.
 
-Start with the [user stories](docs/user-stories.md).
+- [MVP definition](docs/mvp.md): what the first release contains, and when it's ready
+- [User stories](docs/user-stories.md): who it's for and what it does
