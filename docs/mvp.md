@@ -1,6 +1,6 @@
 # MVP definition
 
-**Status:** second draft, January 1, 2027.
+**Status:** third draft, January 1, 2027.
 
 **Decided:** the subject is AP Psychology. Launch is in March or April 2027. A psychology teacher reviews the content.
 
@@ -128,19 +128,21 @@ Story S12 has the details. The full route, one subtopic at a time, stays availab
 
 The aim is **Monday, March 15**. The latest useful date is **Monday, April 12**. The exam is on Friday, May 14.
 
+We draft everything first, so the teacher corrects finished work and can judge the outline and the capsules together.
+
 | By | What | Who |
 |---|---|---|
-| January 11 | Outline approved | Teacher |
-| January 25 | Unit 1 drafted and reviewed, in a working app | Claude drafts, teacher reviews |
+| January 8 | Every subtopic drafted at all three levels | Claude |
+| January 25 | Outline and unit 1 reviewed, in a working app | Teacher, Claude |
 | February 8 | Two weeks of testing with a few students and a parent, and the problems fixed | Small test group |
 | March 1 | Privacy policy and terms checked for teenage students | Lawyer |
-| March 8 | Units 2 to 6 drafted and reviewed | Claude drafts, teacher reviews |
+| March 8 | Units 2 to 6 reviewed and corrected | Teacher |
 | March 15 | **Launch**, if everything under "Ready when" is true | |
 | April 12 | Latest launch | |
 
 ### What the date means for the teacher
 
-Nearly all the review falls between January 18 and March 8. That's seven weeks at **about 11 hours a week**. Launching on April 12 instead gives eleven weeks, at **about 7 hours a week**. The teacher's available hours decide which date is realistic, so agree on them first.
+With drafts ready on January 8, the review has about eight weeks before March 8, at **about 9 hours a week**. Launching on April 12 instead gives about twelve weeks, at **about 6 hours a week**. The ten minutes a capsule behind these numbers is a guess. Time the first topic to replace it with a real one.
 
 ### What the date means for students
 
