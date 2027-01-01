@@ -1,12 +1,12 @@
 # User stories
 
-**Status:** second draft, January 1, 2027, for review. This draft makes "any subject, any exam" a key requirement.
+**Status:** third draft, January 1, 2027, for review. It has two key requirements: any subject, any exam, and a level that adapts to each student.
 
 A learning app with a human mentor. A student gets one short module, a "capsule", at a time and takes a one-minute quiz after it. The result decides the next capsule. A parent or tutor can join, see how it's going and steer.
 
 It is modeled on [The Goodnight Minute](https://github.com/pkwdenterprise/goodnight-minute): one small web app, reminders as notifications, no app store, and as little stored about people as possible.
 
-## Key requirement: any subject, any exam
+## Key requirement 1: any subject, any exam
 
 **The app must grow from one AP subject to many kinds of course, such as the SAT or India's UPSC Civil Services exam, without being rebuilt.** If a design choice makes that harder, we choose differently, even in the first release.
 
@@ -31,6 +31,12 @@ The courses we have in mind differ in ways that matter:
 
 We don't build all of this now. The first release has one real course, but the way courses are stored leaves room for every row above.
 
+## Key requirement 2: it adapts to the student
+
+**Each student works at the level that suits them, topic by topic.** When something is easy, the app moves up to a harder level. When something is hard, it stays on the same topic and level, and goes down a level if that's what the student needs. Nobody is rushed past something they haven't understood, or held back on something they know.
+
+Story S7 has the rules. They work the same way in every course.
+
 ## Who it's for
 
 | Person | What they want |
@@ -48,7 +54,8 @@ We don't build all of this now. The first release has one real course, but the w
 - **Capsule:** one idea, readable in about three minutes, with its source credited.
 - **Quiz:** about three questions that take one minute, right after the capsule.
 - **Topic:** the part of a course a capsule belongs to. Each capsule has one. Courses with many subjects group their topics.
-- **Progress:** for each topic, one of *new*, *learning*, *shaky* or *solid*.
+- **Level:** how hard a capsule and its quiz are. There are three: *basics*, *standard* and *exam level*. A student has a level for each topic, so they can be at exam level in one and basics in another.
+- **Progress:** for each topic, one of *new*, *learning*, *shaky* or *solid*. A topic is solid once the student does well at its top level.
 
 ## Priorities
 
@@ -104,18 +111,25 @@ As a student, I want a quick check after each capsule, so I know whether it stuc
 - I can skip the quiz. A skip isn't scored as a wrong answer.
 - The kinds of question, and whether wrong answers cost marks, come from the course.
 
-### S7. Get the right next capsule (Now)
-As a student, I want the app to choose what's next from how I did, so I don't waste time.
+### S7. Move up, stay or step down (Now)
+As a student, I want the next capsule to match how I'm doing, so it's never too easy or too hard for long.
 
 | How the quiz went | What comes next |
 |---|---|
-| All right | A new topic. This one returns later for a quick review |
-| Some wrong | Another capsule on the same topic, explained differently |
-| Mostly wrong | The earlier topic this one builds on |
-| Skipped | The plan carries on, and the topic stays as it was |
+| All right | The same topic, one level up |
+| All right at the top level | The topic is solid. A new topic starts, and this one returns later for a quick review |
+| Some or most wrong | The same topic and level, explained a different way |
+| Most wrong twice in a row | The same topic, one level down |
+| Most wrong twice in a row at the lowest level | The earlier topic this one builds on, then back here |
+| Skipped or not finished | Nothing changes. The level stays as it was |
 
-- A capsule my mentor assigned comes first.
-- The app tells me in one line why I got this one.
+- A new topic starts at *standard*. It starts at *exam level* if my last two topics went easily, or at *basics* if they were hard.
+- If I get a review wrong, the topic reopens at the level below.
+- If I'm still stuck after three capsules on one topic and level, the app offers a break from it, and my mentor can see that it's stuck.
+- I can say "too easy" or "too hard" after any capsule. The next one moves one level that way.
+- A capsule my mentor assigned comes first, and its quiz counts like any other.
+- The app tells me in one line why I got this one. Stepping down is worded as a different way in, not a failure.
+- How fast I answer isn't used, so nobody is marked down for reading slowly.
 - These rules are the same for every course. A course can adjust the numbers, such as how soon a topic returns.
 - Fixed rules decide, so the same results always give the same next capsule.
 
@@ -137,7 +151,7 @@ As a student, I want the pace to rise as the exam gets closer.
 ### S10. See how I'm doing (Now)
 As a student, I want a simple view of what's solid and what's shaky.
 
-- Each topic shows as new, learning, shaky or solid.
+- Each topic shows as new, learning, shaky or solid, with its level.
 - No rankings against other students, and no predicted exam score.
 
 ### S11. Miss a few days without guilt (Now)
@@ -159,14 +173,14 @@ As a mentor, I want to invite a student, so I can help.
 ### M2. See how a student is doing (Now)
 As a mentor, I want a one-screen summary, so I know where to help.
 
-- It shows capsules finished this week, progress by topic, and the topics that are shaky.
+- It shows capsules finished this week, progress and level by topic, and the topics that are shaky or stuck.
 - It opens with the one thing most worth knowing.
 - It makes sense to a parent who has never taken the subject.
 
 ### M3. Assign a capsule (Now)
 As a mentor, I want to choose what comes next, so the work matches what we're doing together.
 
-- I can browse by topic and read any capsule and quiz before assigning it.
+- I can browse by topic and level, and read any capsule and quiz before assigning it.
 - The student gets it next, marked as coming from me.
 - I can see whether it was done and how it went, and take it back if it hasn't been started.
 
@@ -174,6 +188,7 @@ As a mentor, I want to choose what comes next, so the work matches what we're do
 As a mentor, I want to change the mix, so the app follows my judgment.
 
 - I can put a topic first, skip a topic, or ask for more review.
+- I can move a student up or down a level in a topic. The app carries on adapting from there.
 - I can suggest a different pace. The student decides.
 - The student can see every change I make.
 
@@ -216,7 +231,7 @@ As a student or parent, I want a plain answer about what the app stores.
 | A random ID | Name, email, phone number or school |
 | The address for sending notifications, encrypted and stored apart from activity | Location |
 | Time zone, country, reminder times, courses and exam date | Date of birth |
-| Capsules done, quiz results and topic progress | What else is on the phone |
+| Capsules done, quiz results, and progress and level by topic | What else is on the phone |
 | Who is connected to whom, by random ID, and that the student said they are old enough | Ads, trackers or visitor IDs |
 
 - The student can add a nickname so a mentor can tell students apart. The app asks them not to use their full name.
@@ -255,16 +270,18 @@ These stories carry the key requirement above.
 ### C1. Add a course without changing the program (Now)
 As the operator, I want to add a course by adding files, so each new one is a content job.
 
-- A course's files hold its name, country, languages, stages, exam dates, topics and which topics build on others, marking, capsules, quizzes and sources.
+- A course's files hold its name, country, languages, stages, exam dates, topics, which topics build on others, levels, marking, capsules, quizzes and sources.
 - The app checks the files and says plainly what is missing or wrong before a course can go live.
 - Each course has its own link, name and disclaimer, such as who owns the exam's name.
+- The check also looks for gaps: every topic needs at least two capsules at each level, so a student can stay on a level without repeating one.
 - Correcting a course doesn't affect another course, or anyone's progress.
 
 ### C2. Prove it with a second course (Now)
 As the operator, I want a tiny course that is nothing like AP in our tests, so we notice at once if the program starts assuming AP.
 
-- It's made up, has about six capsules, and is never shown to students.
+- It's made up, has two short topics with capsules at all three levels, and is never shown to students.
 - It has two stages, several exam dates, a penalty for wrong answers and two languages.
+- Pretend students run through it: one who finds it easy, one who finds it hard and one who is mixed. Each must end up at the right level.
 - The whole path runs on it: capsule, quiz, next capsule, mentor view, assignment.
 - A release can't go out if it fails.
 
@@ -320,7 +337,7 @@ As the operator, I want every capsule to come from material we're allowed to use
 ### O2. Check capsules before students see them (Now)
 As the operator, I want a person to approve each capsule and quiz.
 
-- Each has been read by someone who knows the subject.
+- Each has been read by someone who knows the subject, who also confirms its level.
 - Students can report a mistake with one tap.
 - A capsule can be corrected or withdrawn without losing anyone's progress.
 
@@ -328,7 +345,7 @@ As the operator, I want a person to approve each capsule and quiz.
 As the operator, I want counts, not profiles.
 
 - Totals for visits, first capsules, reminders turned on, quizzes finished and mentors connected.
-- For each question, how often it's answered wrong, so bad questions stand out.
+- For each question, how often it's answered wrong, so bad questions and capsules at the wrong level stand out.
 - Nothing on the page leads back to one student.
 
 ### O4. Run it like The Goodnight Minute (Now)
@@ -345,7 +362,7 @@ As the operator, I want the same setup, so there's nothing new to look after.
 The **Now** stories, for one real course. It's ready when:
 
 1. A new student can go from a link to a finished quiz with nothing to install or sign up for.
-2. A reminder arrives the next day with a capsule chosen from that quiz.
+2. A reminder arrives the next day with a capsule chosen from that quiz. A student who finds it easy moves up, and one who finds it hard stays or steps down.
 3. A parent can connect, see progress and assign a capsule, and the student gets it next.
 4. Either of them can disconnect, and the student can delete everything.
 5. The made-up second course passes the same path with no change to the program.
@@ -361,6 +378,7 @@ The **Now** stories, for one real course. It's ready when:
 5. **Should a parent need the student's agreement?** These stories say yes, for parents and tutors alike.
 6. **What's the name?** `learning-capsules` is a working name. "AP" is a College Board trademark, so it shouldn't be part of the product's name, and the site should say that College Board doesn't endorse it. Since the app will cover other exams too, the name shouldn't suggest AP, one country or one age group.
 7. **Which course second?** Suggested: **SAT.** It has the same students, country and mentors as AP, so it mostly tests new kinds of question. UPSC would test languages, stages and a new country all at once.
+8. **How many topics in the first release?** Levels multiply the writing: three levels with two capsules each is six capsules for every topic, so 20 topics need at least 120. Suggested: start with fewer topics, each complete at every level, and add more as they're reviewed.
 
 ## Sources
 
