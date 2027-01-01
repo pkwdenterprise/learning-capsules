@@ -1,6 +1,8 @@
 # MVP definition
 
-**Status:** first draft, January 1, 2027, for review. The subject is a recommendation, not yet confirmed.
+**Status:** second draft, January 1, 2027.
+
+**Decided:** the subject is AP Psychology. Launch is in March or April 2027. A psychology teacher reviews the content.
 
 ## In one sentence
 
@@ -8,9 +10,9 @@
 
 The first version is narrow in features and deep in content. The [user stories](user-stories.md) describe the features. This page says what must be finished before we call it an MVP.
 
-## The subject: AP Psychology (recommended)
+## The subject: AP Psychology
 
-Our first suggestion was U.S. History. Covering a subject completely changes that, because the two differ so much in size.
+We chose it over U.S. History, our first suggestion, because covering a subject completely makes size matter.
 
 | | AP Psychology | AP U.S. History |
 |---|---|---|
@@ -76,17 +78,17 @@ Each level stands on its own, because some students will only see one.
 
 ### How much that is
 
-| | Estimate |
+The [full outline](ap-psychology-outline.md) lists every subtopic. These numbers come from it, and will change a little with the teacher's review.
+
+| | Number |
 |---|---|
 | Topics | 38: the 35 official ones and 3 for exam skills |
-| Subtopics | About 150, at about four for each topic |
-| Capsules | About 450, one at each level |
-| Quiz questions | About 2,700, six for each capsule |
+| Subtopics | 149 |
+| Capsules | 447, one at each level |
+| Quiz questions | 2,682, six for each capsule |
 | Review time | About 75 hours, if each capsule takes ten minutes to check |
 
-These are estimates until the subtopic list is written. That list is the first job, and it turns them into real numbers.
-
-Claude can draft the capsules and quizzes. Checking them is the slow part, and it needs a person who knows the subject.
+Claude can draft the capsules and quizzes. The teacher's review sets the pace.
 
 ### Care with sensitive topics
 
@@ -96,12 +98,21 @@ Psychology covers mental illness, treatment, gender and sexuality, and students 
 
 Every story marked **Now** in the [user stories](user-stories.md):
 
-- **Student:** try it without signing up, a daily capsule, a one-minute quiz, levels that adapt, extra capsules, a faster pace before the exam, and a clear view of progress by unit, topic and subtopic
+- **Student:** try it without signing up, a daily capsule, a one-minute quiz, levels that adapt, extra capsules, a faster pace before the exam, a revision route for students short of time, and a clear view of progress by unit, topic and subtopic
 - **Mentor:** connect by invitation, see progress on one screen, and assign any capsule
 - **Privacy:** no name, email or number, control over what a mentor sees, and delete everything
 - **Operator:** courses as content files, a gap check, counts without profiles, and a made-up second course in the tests
 
-One addition for a complete subject: **the app shows how many capsules a day it would take to cover everything before the exam.** If there isn't time, it says so and suggests what to put first. The student decides.
+### The revision route
+
+Students who join in March or April have already studied most of the course. Starting them at the first subtopic would waste the time they have left. So when the exam is close:
+
+- Each topic starts with its quick review, which asks one question on every subtopic.
+- If that goes well, the topic is done and the app moves on.
+- If not, only the subtopics they got wrong open up, and the usual level rules apply.
+- The app shows how many capsules a day it would take to cover everything. If there isn't time, it says so and suggests what to put first. The student decides.
+
+Story S12 has the details. The full route, one subtopic at a time, stays available to anyone who wants it, and suits students who start in the fall.
 
 ## What it leaves out
 
@@ -113,31 +124,42 @@ One addition for a complete subject: **the app shows how many capsules a day it 
 - Payments, open chat, video and AI tutoring
 - Students under 13, and countries outside the US
 
-## Order of work
+## Schedule
 
-| Step | Result | Done when |
+The aim is **Monday, March 15**. The latest useful date is **Monday, April 12**. The exam is on Friday, May 14.
+
+| By | What | Who |
 |---|---|---|
-| **1. Outline** | The full list of units, topics and subtopics | A psychology teacher agrees nothing is missing |
-| **2. One unit** | Unit 1 complete, in a working app | A few students and a parent use it for two weeks, and we fix what they find |
-| **3. The rest** | The other four units and exam skills | The gap check passes and every capsule is approved |
-| **4. Release** | The MVP | Every item under "Ready when" is true |
+| January 11 | Outline approved | Teacher |
+| January 25 | Unit 1 drafted and reviewed, in a working app | Claude drafts, teacher reviews |
+| February 8 | Two weeks of testing with a few students and a parent, and the problems fixed | Small test group |
+| March 1 | Privacy policy and terms checked for teenage students | Lawyer |
+| March 8 | Units 2 to 6 drafted and reviewed | Claude drafts, teacher reviews |
+| March 15 | **Launch**, if everything under "Ready when" is true | |
+| April 12 | Latest launch | |
 
-Step 2 is a test, not the MVP. It shows whether the capsules teach and the levels work before we write the other 80% or so.
+### What the date means for the teacher
 
-### Timing
+Nearly all the review falls between January 18 and March 8. That's seven weeks at **about 11 hours a week**. Launching on April 12 instead gives eleven weeks, at **about 7 hours a week**. The teacher's available hours decide which date is realistic, so agree on them first.
 
-A student needs about 200 capsules to cover the course: about 150 subtopics, plus second tries and review.
+### What the date means for students
 
-- **For the May 14, 2027 exam:** if everything were ready by March 15, students would have 60 days, or more than three capsules a day. That suits revision, not learning the course from the start.
-- **For the 2027–28 school year:** starting in mid-August leaves about 270 days, so one a day is enough.
+| Launch | Days to the exam | Revision route | Every subtopic |
+|---|---|---|---|
+| March 15 | 60 | About 2 a day | More than 3 a day |
+| April 12 | 32 | About 3 or 4 a day | More than 6 a day |
 
-Suggested: use this spring to test with a small group who are revising, and launch the complete MVP in **August 2027**.
+These assume half the subtopics need work on the revision route, and about 200 capsules for the full one, with second tries and review.
+
+### If we fall behind
+
+Move the date, up to April 12. After that, launch with the units that are finished, clearly labeled, and call it a preview, not the MVP. Don't skip the teacher's review to save time: a wrong answer weeks before the exam does real harm.
 
 ## Ready when
 
 1. All six points under "What 'complete' means" are true.
 2. A new student goes from a link to a finished quiz with nothing to install or sign up for.
-3. Pretend students who find it easy, hard and mixed each end at the right level, and each covers every subtopic.
+3. Pretend students who find it easy, hard and mixed each end at the right level, and each covers every subtopic. One on the revision route gets only the subtopics they're weak in.
 4. A parent can connect, understand the progress page without help, and assign a capsule.
 5. Either of them can disconnect, and the student can delete everything.
 6. The made-up second course works with no change to the program.
@@ -155,10 +177,10 @@ Suggested targets for the first 30 students. Adjust these before launch.
 
 ## To decide
 
-1. **AP Psychology or AP U.S. History?** The same definition works for either. U.S. History would have three times as many topics, so about three times the writing and checking.
-2. **Who checks the content?** It needs someone qualified for about 75 hours.
-3. **Will we charge later?** OpenStax doesn't allow commercial use without permission [8]. To keep the option open, we write our own capsules from the start and use its book only to check facts.
-4. **What happens after the free month?** The MVP can't take payments. Suggested: keep it free until payments exist, and tell people before anything changes.
+1. **March 15 or later?** It depends on the teacher's hours each week.
+2. **Will we charge later?** OpenStax doesn't allow commercial use without permission [8]. To keep the option open, we write our own capsules from the start and use its book only to check facts.
+3. **What happens after the free month?** A month from a March 15 launch ends on April 15, in the middle of revision. From April 12, it ends two days before the exam. The MVP can't take payments. Suggested: keep it free through the May 14 exam for everyone.
+4. **Who are the first testers?** We need a few students and a parent by January 25.
 
 ## Sources
 

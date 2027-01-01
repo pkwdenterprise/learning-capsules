@@ -1,6 +1,6 @@
 # User stories
 
-**Status:** fourth draft, January 1, 2027, for review. The [MVP definition](mvp.md) says what the first release must contain. These stories rest on two key requirements: any subject, any exam, and a level that adapts to each student.
+**Status:** fifth draft, January 1, 2027, for review. The [MVP definition](mvp.md) says what the first release must contain. These stories rest on two key requirements: any subject, any exam, and a level that adapts to each student.
 
 A learning app with a human mentor. A student gets one short module, a "capsule", at a time and takes a one-minute quiz after it. The result decides the next capsule. A parent or tutor can join, see how it's going and steer.
 
@@ -124,7 +124,7 @@ As a student, I want the next capsule to match how I'm doing, so it's never too 
 | Skipped or not finished | Nothing changes. The level stays as it was |
 
 - Every subtopic gets covered. One finished at *basics* comes back later at *standard*.
-- After a topic's last subtopic, a one-minute review mixes questions from all of them. If it goes badly, the weakest subtopics reopen.
+- After a topic's last subtopic, a quick review asks one question on each of them. Any subtopic I get wrong reopens.
 - A new topic starts at *standard*. It starts at *exam level* if my last two topics went easily, or at *basics* if they were hard.
 - If I go back to an earlier subtopic and still can't do this one, the app moves on, marks it as stuck and returns to it later. My mentor can see that.
 - I can say "too easy" or "too hard" after any capsule. The next one moves one level that way.
@@ -161,6 +161,14 @@ As a student, I want to come back after a break without a pile waiting.
 - Missed capsules don't stack up.
 - If I ignore several reminders in a row, the app goes quiet and then sends one gentle invitation.
 - I can pause for a week or more.
+
+### S12. Revise quickly when the exam is close (Now)
+As a student who has already taken most of the course, I want to skip what I know, so I can spend the last weeks on what I don't.
+
+- The app offers this route when the exam is close. I can choose it, or the full one, at any time.
+- Each topic starts with its quick review. If I do well, the topic is done.
+- If not, only the subtopics I got wrong open up, and the rules in S7 apply.
+- The app shows how many capsules a day it takes to cover what's left. If there isn't time, it suggests what to put first.
 
 ## 3. Mentoring
 
@@ -364,7 +372,7 @@ The first release, or MVP, is the **Now** stories with one complete subject: eve
 
 ## To decide
 
-1. **Which course first?** Now recommended: **AP Psychology**, in place of U.S. History. A complete subject is much smaller there: 35 topics, not 105. The [MVP definition](mvp.md) compares them.
+1. **Which course first?** Decided: **AP Psychology.** The [full outline](ap-psychology-outline.md) is ready for the teacher's review.
 2. **Free material or a paid app?** OpenStax, the best-known source of free textbooks, now licenses its books for non-commercial use and asks for permission otherwise [3]. Before charging, we need that permission, or capsules written from public domain and commercially usable sources. Deciding now avoids rewriting them later.
 3. **What does "free for a month" mean?** These stories assume one month from each student's first reminder. The Goodnight Minute uses fixed dates for everyone. What follows, and who pays, is open.
 4. **Is 13 the right minimum age?** U.S. rules require a parent's verified consent before collecting personal information from children under 13 [4]. Some states add protections for teenagers. The Goodnight Minute is for adults only, so its privacy policy and terms can't be reused as they are. Have a lawyer check this before launch.
