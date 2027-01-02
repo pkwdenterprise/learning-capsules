@@ -144,6 +144,9 @@ func TestUncheckedCapsulesNeedAnInvitation(t *testing.T) {
 	if p := ask("wrong"); strings.Contains(p, "Not yet checked") || !checked && !strings.Contains(p, "opens soon") {
 		t.Fatalf("someone without an invitation saw:\n%s", p)
 	}
+	if p := ask("wrong"); !checked && strings.Contains(p, "Go to the start") {
+		t.Fatal("the button would only lead back to the same page")
+	}
 	b.want(ask("a-long-code"), "Take the one-minute quiz")
 	r, err := http.DefaultTransport.RoundTrip(httptest.NewRequest("GET", b.u+"/c/ap-psychology?in=a-long-code", nil))
 	if err != nil {

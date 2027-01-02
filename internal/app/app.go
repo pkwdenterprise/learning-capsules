@@ -173,8 +173,10 @@ func (a *App) Handler() http.Handler {
 	st, _ := fs.Sub(files, "static")
 	serve := http.StripPrefix("/static/", http.FileServerFS(st))
 	m.HandleFunc("GET /static/", func(w http.ResponseWriter, r *http.Request) {
-		// A versioned address never changes its content; anything else might.
-		if r.URL.Query().Get("v") == version {
+		// A versioned address never changes its content, and neither does a font.
+		// The style sheet and the page must ask for a font by the same address, or
+		// it's downloaded twice.
+		if r.URL.Query().Get("v") == version || strings.HasSuffix(r.URL.Path, ".woff2") {
 			w.Header().Set("Cache-Control", "public, max-age=31536000, immutable")
 		} else {
 			w.Header().Set("Cache-Control", "public, max-age=300")
@@ -258,7 +260,9 @@ func (a *App) in(h func(http.ResponseWriter, *http.Request, visit)) http.Handler
 		}
 		v := visit{c: cs[i]}
 		if v.c.Count() == 0 {
-			a.message(w, 200, v.c.Name+" opens soon", "A teacher is checking the first capsules now.")
+			// Only testers' links open this early, so there's nowhere to send people yet.
+			a.render(w, 200, "message", view{Title: v.c.Name + " opens soon", Data: "stay",
+				Note: "A teacher is checking the first capsules now. If you were invited to test, open the link you were sent."})
 			return
 		}
 		var err error
