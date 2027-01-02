@@ -1,0 +1,8 @@
+{{define "main"}}
+{{template "where" .}}
+<h1>Review: {{.I.Topic.Name}}</h1>
+<p class="meta">{{template "level" .I.Level}}<span>{{len .I.Subs}} {{if eq (len .I.Subs) 1}}question{{else}}questions{{end}}</span></p>
+<p class="why">{{.I.Why}}</p>
+<p>Anything you miss opens again, so you can take another look at just that part.</p>
+<div class="dock"><a class="button" href="/c/{{.C.ID}}/quiz">Start the review</a></div>
+{{end}}

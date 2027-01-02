@@ -1,0 +1,17 @@
+{{define "main"}}<h1>What we keep</h1>
+<div class="text">
+<p>{{.A.Name}} is run by {{.A.Operator}}. It’s a small test for now.</p>
+<table><thead><tr><th>We keep</th><th>We don’t ask for or keep</th></tr></thead><tbody>
+<tr><td>A random code, which is also in a cookie in your browser</td><td>Your name, email, phone number or school</td></tr>
+<tr><td>Your quiz answers, which capsules you skipped, and when you asked for something easier or harder</td><td>Your location or date of birth</td></tr>
+<tr><td>The day you did each one, but not the time</td><td>Ads, trackers or visitor profiles</td></tr>
+</tbody></table>
+<p>We also count totals, such as how many quizzes were finished today. Those aren’t tied to anyone.</p>
+<p>Nothing is saved until you finish your first quiz and say you’re old enough. If you clear this browser’s cookies, we can’t find your progress again, and neither can you.</p>
+<p>Your browser also remembers how far down a capsule you were. That never leaves your phone.</p>
+<p>The site runs on Vercel, and the database on Neon. Like any website’s host, Vercel sees the address of each visit. Neon’s backups can hold deleted rows for a short time.</p>
+{{with .A.Support}}<p>Questions: <a href="mailto:{{.}}">{{.}}</a></p>{{end}}
+</div>
+{{if .Saved}}<section class="next"><h2>Delete my progress</h2><p>This removes everything above from our database. It can’t be undone.</p>
+<details class="more"><summary>Delete everything</summary><form method="post" action="/delete"><button class="button danger">Yes, delete my progress</button></form></details></section>{{end}}
+{{end}}

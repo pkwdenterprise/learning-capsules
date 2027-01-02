@@ -1,0 +1,14 @@
+{{define "where"}}
+<div class="where line{{line .I.Topic.Unit}}">
+  <p class="topic">{{.I.Topic.Name}}</p>
+  {{if and .I.Sub (gt (len .I.Topic.Subs) 1)}}<ol class="stops">{{$now := .I.Sub.ID}}{{$s := .S}}{{range .I.Topic.Subs}}<li class="{{if eq .ID $now}}now{{else if ge ($s.SubBest .) 0}}done{{end}}"><span>{{.Title}}{{if eq .ID $now}} (you are here){{else if ge ($s.SubBest .) 0}} (done){{end}}</span></li>{{end}}</ol>{{end}}
+</div>
+{{end}}
+
+{{define "level"}}<span class="level"><span class="bars l{{.}}" aria-hidden="true"><i></i><i></i><i></i></span>{{level .}}</span>{{end}}
+
+{{define "draft"}}{{if not .Reviewed}}<p class="draft">Not yet checked by a teacher. If something looks wrong, it might be.</p>{{end}}{{end}}
+
+{{define "report"}}{{if .A.Support}}<a href="mailto:{{.A.Support}}?subject=Mistake%20in%20{{.I.Topic.ID}}{{with .I.Sub}}%20({{.ID}}){{end}},%20{{level .I.Level}}">Report a mistake</a>{{end}}{{end}}
+
+{{define "act"}}<form method="post" action="/c/{{.C.ID}}/do"><input type="hidden" name="step" value="{{.S.Count}}">{{end}}

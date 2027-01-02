@@ -1,0 +1,2 @@
+{{define "main"}}<h1>Choose a course</h1>
+<ul class="courses">{{range .Data}}<li><a class="button" href="/c/{{.ID}}">{{.Name}}</a></li>{{end}}</ul>{{end}}

@@ -1,0 +1,20 @@
+{{define "main"}}
+{{template "where" .}}
+<h1 class="quizname">{{if .I.Sub}}{{.I.Sub.Title}}{{else}}Review{{end}}</h1>
+<form method="post" action="/c/{{.C.ID}}/quiz" class="quiz">
+  <input type="hidden" name="step" value="{{.S.Count}}">
+  <div class="minute" aria-hidden="true"><i></i></div>
+  {{range .Passages}}{{$n := .N}}
+  <fieldset>
+    <legend><span class="count">{{add .N 1}} of {{.Of}}</span>{{.Q.Text}}</legend>
+    {{range $i, $o := .Q.Options}}
+    <label class="option"{{if $o.Right}} data-right{{end}}><input type="radio" name="q{{$n}}" value="{{$i}}"><span class="what">{{$o.Text}}</span><span class="because" hidden>{{$o.Why}}</span></label>
+    {{end}}
+    <p class="verdict" role="status"></p>
+    <button type="button" class="button onward" hidden>Next question</button>
+  </fieldset>
+  {{end}}
+  <button class="button finish">See how I did</button>
+</form>
+{{if .S.Count}}{{template "act" .}}<button class="link" name="what" value="skip">Skip this quiz</button></form>{{end}}
+{{end}}

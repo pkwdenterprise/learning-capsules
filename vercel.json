@@ -1,0 +1,9 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "go",
+  "build": {
+    "env": {
+      "CGO_ENABLED": "0"
+    }
+  }
+}

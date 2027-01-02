@@ -1,0 +1,6 @@
+{{define "main"}}<h1>Results</h1>
+<p><strong>{{.Data.Students}}</strong> students have saved progress. These are totals only.</p>
+<div class="table"><table><thead><tr><th>Day</th>{{range .Data.Events}}<th>{{.}}</th>{{end}}</tr></thead><tbody>{{range .Data.Rows}}<tr><td>{{.Day}}</td>{{range .N}}<td>{{.}}</td>{{end}}</tr>{{else}}<tr><td colspan="5">Nothing yet</td></tr>{{end}}</tbody></table></div>
+{{range .Data.Reports}}<h2>{{.C.Name}}: questions most often missed</h2><p>{{.Quizzes}} saved quizzes. A question that most people miss may be wrong, unclear or at the wrong level.</p>
+<div class="table"><table><thead><tr><th>Missed</th><th>Question</th><th>Where</th></tr></thead><tbody>{{range .Missed}}<tr><td>{{.Percent}}%<br>{{.Wrong}} of {{.Of}}</td><td>{{.Text}}</td><td>{{.Sub.ID}}, {{level .Level}}</td></tr>{{else}}<tr><td colspan="3">None yet</td></tr>{{end}}</tbody></table></div>{{end}}
+{{end}}

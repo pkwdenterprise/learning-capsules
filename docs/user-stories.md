@@ -374,7 +374,7 @@ The first release, or MVP, is the **Now** stories with one complete subject: eve
 
 1. **Which course first?** Decided: **AP Psychology.** The [full outline](ap-psychology-outline.md) is ready for the teacher's review.
 2. **Free material or a paid app?** OpenStax, the best-known source of free textbooks, now licenses its books for non-commercial use and asks for permission otherwise [3]. Before charging, we need that permission, or capsules written from public domain and commercially usable sources. Deciding now avoids rewriting them later.
-3. **What does "free for a month" mean?** These stories assume one month from each student's first reminder. The Goodnight Minute uses fixed dates for everyone. What follows, and who pays, is open.
+3. **What does "free for a month" mean?** These stories assume one month from each student's first reminder. Decided since: AP Psychology is free for everyone through the May 14 exam. What follows, and who pays, is open.
 4. **Is 13 the right minimum age?** U.S. rules require a parent's verified consent before collecting personal information from children under 13 [4]. Some states add protections for teenagers. The Goodnight Minute is for adults only, so its privacy policy and terms can't be reused as they are. Have a lawyer check this before launch.
 5. **Should a parent need the student's agreement?** These stories say yes, for parents and tutors alike.
 6. **What's the name?** `learning-capsules` is a working name. "AP" is a College Board trademark, so it shouldn't be part of the product's name, and the site should say that College Board doesn't endorse it. Since the app will cover other exams too, the name shouldn't suggest AP, one country or one age group.

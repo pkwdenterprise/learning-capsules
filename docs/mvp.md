@@ -181,7 +181,7 @@ Suggested targets for the first 30 students. Adjust these before launch.
 
 1. **March 15 or later?** It depends on the teacher's hours each week.
 2. **Will we charge later?** OpenStax doesn't allow commercial use without permission [8]. To keep the option open, we write our own capsules and use sources that allow commercial use. OpenStax also doesn't allow its current books to be used with AI tools, so Claude doesn't work from them.
-3. **What happens after the free month?** A month from a March 15 launch ends on April 15, in the middle of revision. From April 12, it ends two days before the exam. The MVP can't take payments. Suggested: keep it free through the May 14 exam for everyone.
+3. **What happens after the free month?** Decided: it's free for everyone through the May 14 exam.
 4. **Who are the first testers?** We need a few students and a parent by January 25.
 
 ## Sources

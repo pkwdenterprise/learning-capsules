@@ -1,0 +1,42 @@
+{{define "main"}}
+{{template "where" .}}
+<h1>{{.Right}} of {{len .Passages}} right</h1>
+{{if .Saved}}{{$next := .Data}}
+<section class="next small-next">
+  {{if eq $next.Kind "done"}}<p class="why">That was the last one. You’ve finished everything here.</p><a class="button" href="/c/{{.C.ID}}">See the whole course</a>
+  {{else}}
+  <p class="why">{{$next.Why}}</p>
+  <p><strong>{{if $next.Sub}}{{$next.Sub.Title}}{{else}}Review: {{$next.Topic.Name}}{{end}}</strong> {{template "level" $next.Level}}</p>
+  <a class="button" href="/c/{{.C.ID}}/{{if $next.Sub}}learn{{else}}quiz{{end}}">Keep going</a>
+  {{if not .S.Nudged}}{{template "act" .}}<div class="pair">{{if gt $next.Level 0}}<button class="quiet" name="what" value="easier">Too hard</button>{{end}}{{if lt $next.Level 2}}<button class="quiet" name="what" value="harder">Too easy</button>{{end}}</div></form>{{end}}
+  {{end}}
+</section>
+{{else}}
+<form class="next keep" method="post" action="/c/{{.C.ID}}/keep">
+  <p>To choose your next capsule, we need to remember how this one went. We save your quiz results under a random code in this browser. We don’t ask for your name, email or number.</p>
+  <input type="hidden" name="step" value="{{.S.Count}}">
+  {{range $i, $p := .Picks}}<input type="hidden" name="q{{$i}}" value="{{$p}}">{{end}}
+  {{if .C.MinAge}}
+  <fieldset class="ages"><legend>How old are you?</legend>
+    <label><input type="radio" name="age" value="too young" required> Under {{.C.MinAge}}</label>
+    <label><input type="radio" name="age" value="old enough" required> {{.C.MinAge}} or older</label>
+  </fieldset>
+  {{else}}<input type="hidden" name="age" value="old enough">{{end}}
+  <button class="button">Save and keep going</button>
+  <p class="small"><a href="/privacy">What we keep, and how to delete it</a></p>
+</form>
+{{end}}
+<section class="answers">
+  <h2>Your answers</h2>
+  {{range .Passages}}{{$pick := .Pick}}
+  <div class="answer {{if .Right}}right{{else}}wrong{{end}}">
+    {{with .About}}<p class="about">{{.Title}}</p>{{end}}
+    <p class="asked">{{.Q.Text}}</p>
+    {{range $i, $o := .Q.Options}}{{if eq $i $pick}}{{if not $o.Right}}<p class="yours"><b>You chose</b> {{$o.Text}}. <span>{{$o.Why}}</span></p>{{end}}{{end}}{{end}}
+    {{if lt .Pick 0}}<p class="yours">You didn’t answer this one.</p>{{end}}
+    {{range .Q.Options}}{{if .Right}}<p class="correct"><b>{{if eq $pick -1}}Answer{{else}}Right answer{{end}}</b> {{.Text}}. <span>{{.Why}}</span></p>{{end}}{{end}}
+  </div>
+  {{end}}
+  <p class="small">{{template "report" .}}</p>
+</section>
+{{end}}
