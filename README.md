@@ -19,6 +19,7 @@ Open the address it prints. Every capsule is open, including those a teacher has
 - Read a capsule, take its quiz and get the next one, with no sign-up
 - Levels that adapt, a second explanation, reviews after each topic, "too easy" and "too hard", and skipping
 - Progress by topic and subtopic
+- Layouts for phones, tablets and laptops, with a day and a night look
 - Delete everything with one button
 - `/admin`: totals by day, and the questions missed most often
 

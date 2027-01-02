@@ -1,5 +1,7 @@
 {{define "main"}}
-{{template "where" .}}
+<div class="side">
+<div class="rail">{{template "where" .}}</div>
+<div>
 <h1 class="quizname">{{if .I.Sub}}{{.I.Sub.Title}}{{else}}Review{{end}}</h1>
 <form method="post" action="/c/{{.C.ID}}/quiz" class="quiz">
   <input type="hidden" name="step" value="{{.S.Count}}">
@@ -15,6 +17,8 @@
   </fieldset>
   {{end}}
   <button class="button finish">See how I did</button>
+  <p class="keys">On a keyboard, press 1 to 4 to choose, then Enter.</p>
 </form>
 {{if .S.Count}}{{template "act" .}}<button class="link" name="what" value="skip">Skip this quiz</button></form>{{end}}
+</div></div>
 {{end}}

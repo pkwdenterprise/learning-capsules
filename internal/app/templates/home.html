@@ -1,4 +1,4 @@
-{{define "main"}}{{$s := .S}}
+{{define "main"}}{{$s := .S}}<div class="home">
 {{if .Saved}}
 <section class="next">
   {{if eq .I.Kind "done"}}
@@ -37,4 +37,4 @@
   {{else}}{{with .Name}}<p class="later">{{.}} <em>opens later</em></p>{{end}}{{end}}
   {{end}}
 </section>
-{{end}}
+</div>{{end}}

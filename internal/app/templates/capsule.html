@@ -1,6 +1,8 @@
 {{define "main"}}{{$k := index .I.Sub.Levels .I.Level}}
+<div class="side">
+<div class="rail">{{template "where" .}}</div>
+<div>
 <article data-place="{{.C.ID}}/{{.S.Count}}">
-  {{template "where" .}}
   <h1>{{.I.Sub.Title}}</h1>
   <p class="meta">{{template "level" .I.Level}}{{if not .I.Second}}<span>{{$k.Minutes}} min</span>{{end}}</p>
   <p class="why">{{.I.Why}}</p>
@@ -14,4 +16,5 @@
   <p class="small">{{template "report" .}}</p>
 </article>
 <div class="dock"><a class="button" href="/c/{{.C.ID}}/quiz">Take the one-minute quiz</a></div>
+</div></div>
 {{end}}

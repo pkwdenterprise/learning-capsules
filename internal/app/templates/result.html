@@ -1,5 +1,6 @@
 {{define "main"}}
-<div class="just">{{template "where" .}}</div>
+<div class="side score">
+<div class="rail just">{{template "where" .}}
 <h1>{{.Right}} of {{len .Passages}} right</h1>
 {{if .Saved}}{{$next := .Data}}
 <section class="next small-next">
@@ -26,6 +27,7 @@
   <p class="small"><a href="/privacy">What we keep, and how to delete it</a></p>
 </form>
 {{end}}
+</div>
 <section class="answers">
   <h2>Your answers</h2>
   {{range .Passages}}{{$pick := .Pick}}
@@ -39,4 +41,5 @@
   {{end}}
   <p class="small">{{template "report" .}}</p>
 </section>
+</div>
 {{end}}

@@ -48,6 +48,21 @@ if (quiz) {
     set.querySelector(".onward").addEventListener("click", () => show(n + 1));
   });
   show(0);
+
+  // On a laptop: a number chooses an answer, and Enter moves on.
+  addEventListener("keydown", (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey || e.repeat) return;
+    const set = quiz.querySelector("fieldset.now");
+    const options = [...set.querySelectorAll(".option input")];
+    if (!set.classList.contains("shown") && options[e.key - 1]) {
+      options[e.key - 1].checked = true;
+      options[e.key - 1].focus();
+      set.dispatchEvent(new Event("change"));
+    } else if (e.key === "Enter" && !(e.target instanceof HTMLButtonElement)) {
+      e.preventDefault(); // otherwise Enter in a radio button sends the whole quiz
+      [...set.querySelectorAll("button"), ...quiz.querySelectorAll(".finish.now")].find((b) => !b.hidden)?.click();
+    }
+  });
 }
 
 // Two quick taps on a slow connection should send a form once.
