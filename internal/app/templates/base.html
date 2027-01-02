@@ -4,14 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{{.Title}}{{if ne .Title .A.Name}} · {{.A.Name}}{{end}}</title>
-<meta name="theme-color" content="#eef2f1" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0f1a19" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="{{index .A.Rooms .Room}}">
 <link rel="icon" href="/static/icon.svg?v={{.V}}" type="image/svg+xml">
-<link rel="preload" href="/static/overpass.woff2?v={{.V}}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/static/literata.woff2?v={{.V}}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/static/style.css?v={{.V}}">
 <script src="/static/app.js?v={{.V}}" defer></script>
 </head>
-<body>
+<body class="room{{.Room}}">
 <header class="top"><a href="{{if .C}}/c/{{.C.ID}}{{else}}/{{end}}" class="brand">{{.A.Name}}</a>{{if .C}}<a href="/c/{{.C.ID}}">{{.C.Name}}</a>{{end}}</header>
 <main>{{template "main" .}}</main>
 <footer>

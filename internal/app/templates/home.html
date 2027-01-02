@@ -25,7 +25,7 @@
   <h2>{{if .Saved}}{{.S.Finished}} of {{.C.Count}} ideas covered{{else}}What’s on the line{{end}}</h2>
   {{range .C.Units}}{{$any := false}}{{range .Topics}}{{if .Subs}}{{$any = true}}{{end}}{{end}}
   {{if $any}}
-  <div class="unit line{{range $i, $t := .Topics}}{{if eq $i 0}}{{line $t.Unit}}{{end}}{{end}}">
+  <div class="unit">
     {{with .Name}}<h3>{{.}}</h3>{{end}}
     {{range .Topics}}{{if .Subs}}{{$p := $s.Progress .}}
     <details class="station {{$p.Word}}">

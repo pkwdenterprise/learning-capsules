@@ -1,7 +1,7 @@
 {{define "where"}}
-<div class="where line{{line .I.Topic.Unit}}">
+<div class="where">
   <p class="topic">{{.I.Topic.Name}}</p>
-  {{if and .I.Sub (gt (len .I.Topic.Subs) 1)}}<ol class="stops">{{$now := .I.Sub.ID}}{{$s := .S}}{{range .I.Topic.Subs}}<li class="{{if eq .ID $now}}now{{else if ge ($s.SubBest .) 0}}done{{end}}"><span>{{.Title}}{{if eq .ID $now}} (you are here){{else if ge ($s.SubBest .) 0}} (done){{end}}</span></li>{{end}}</ol>{{end}}
+  {{if and .I.Sub (gt (len .I.Topic.Subs) 1)}}<ol class="stops">{{$now := .I.Sub.ID}}{{$s := .S}}{{range .I.Topic.Subs}}<li class="{{if eq .ID $now}}now{{end}}{{if ge ($s.SubBest .) 0}} done{{end}}"><span>{{.Title}}{{if eq .ID $now}} (you are here){{else if ge ($s.SubBest .) 0}} (done){{end}}</span></li>{{end}}</ol>{{end}}
 </div>
 {{end}}
 

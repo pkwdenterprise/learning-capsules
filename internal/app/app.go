@@ -69,7 +69,6 @@ var pages = func() map[string]*template.Template {
 		"level":  course.LevelName,
 		"levels": func() []int { return []int{0, 1, 2}[:course.TopLevel+1] },
 		"add":    func(a, b int) int { return a + b },
-		"line":   func(unit int) int { return (unit-1)%6 + 1 },
 		"date": func(d string) string {
 			t, err := time.Parse(time.DateOnly, d)
 			if err != nil {
@@ -117,6 +116,19 @@ type view struct {
 	Right    int
 	Passages []passage
 	Data     any
+}
+
+// Rooms are the background colors, one for each unit in turn. They match
+// .room1 to .room6 in style.css.
+func (a *App) Rooms() []string {
+	return []string{"", "#17344f", "#4a2740", "#1b4238", "#5b2a24", "#392f66", "#12474f"}
+}
+
+func (v view) Room() int {
+	if v.I.Topic == nil {
+		return 1
+	}
+	return (v.I.Topic.Unit-1)%6 + 1
 }
 
 func (a *App) render(w http.ResponseWriter, code int, page string, v view) {
