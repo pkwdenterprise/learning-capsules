@@ -173,8 +173,10 @@ func (a *App) Handler() http.Handler {
 	st, _ := fs.Sub(files, "static")
 	serve := http.StripPrefix("/static/", http.FileServerFS(st))
 	m.HandleFunc("GET /static/", func(w http.ResponseWriter, r *http.Request) {
-		// A versioned address never changes its content; anything else might.
-		if r.URL.Query().Get("v") == version {
+		// A versioned address never changes its content, and neither does a font.
+		// The style sheet and the page must ask for a font by the same address, or
+		// it's downloaded twice.
+		if r.URL.Query().Get("v") == version || strings.HasSuffix(r.URL.Path, ".woff2") {
 			w.Header().Set("Cache-Control", "public, max-age=31536000, immutable")
 		} else {
 			w.Header().Set("Cache-Control", "public, max-age=300")
