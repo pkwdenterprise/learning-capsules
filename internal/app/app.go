@@ -258,7 +258,9 @@ func (a *App) in(h func(http.ResponseWriter, *http.Request, visit)) http.Handler
 		}
 		v := visit{c: cs[i]}
 		if v.c.Count() == 0 {
-			a.message(w, 200, v.c.Name+" opens soon", "A teacher is checking the first capsules now.")
+			// Only testers' links open this early, so there's nowhere to send people yet.
+			a.render(w, 200, "message", view{Title: v.c.Name + " opens soon", Data: "stay",
+				Note: "A teacher is checking the first capsules now. If you were invited to test, open the link you were sent."})
 			return
 		}
 		var err error
