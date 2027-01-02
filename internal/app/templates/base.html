@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="{{if .C}}{{.C.Language}}{{else}}en{{end}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{.Title}}{{if ne .Title .A.Name}} · {{.A.Name}}{{end}}</title>
+<meta name="theme-color" content="#17344f" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#faf3e7" media="(prefers-color-scheme: light)">
+<script src="/static/look.js?v={{.V}}"></script>
+<link rel="icon" href="/static/icon.svg?v={{.V}}" type="image/svg+xml">
+<link rel="preload" href="/static/literata.woff2?v={{.V}}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/static/style.css?v={{.V}}">
+<script src="/static/app.js?v={{.V}}" defer></script>
+</head>
+<body>
+<header class="top"><a href="{{if .C}}/c/{{.C.ID}}{{else}}/{{end}}" class="brand">{{.A.Name}}</a><span class="ends">{{if .C}}<a href="/c/{{.C.ID}}">{{.C.Name}}</a>{{end}}<button type="button" class="look" hidden></button></span></header>
+<main{{if .C}} class="wide"{{end}}>{{template "main" .}}</main>
+<footer>
+{{if .C}}{{with .C.Notice}}<p>{{.}}</p>{{end}}{{end}}
+<p><a href="/privacy">What we keep, and how to delete it</a></p>
+</footer>
+</body>
+</html>

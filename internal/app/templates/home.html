@@ -1,0 +1,40 @@
+{{define "main"}}{{$s := .S}}<div class="home">
+{{if .Saved}}
+<section class="next">
+  {{if eq .I.Kind "done"}}
+  <h1>You’ve finished everything here</h1>
+  <p>Every subtopic is done, and every review went well. More capsules are on the way.</p>
+  {{else}}
+  {{template "where" .}}
+  <h1>{{if .I.Sub}}{{.I.Sub.Title}}{{else}}Review: {{.I.Topic.Name}}{{end}}</h1>
+  <p>{{template "level" .I.Level}}</p>
+  <p class="why">{{.I.Why}}</p>
+  <a class="button" href="/c/{{.C.ID}}/{{if .I.Sub}}learn{{else}}quiz{{end}}">{{if .I.Sub}}Read this capsule{{else}}Start the review{{end}}</a>
+  {{end}}
+</section>
+{{else}}
+<section class="hello">
+  <h1>Learn one idea before your stop</h1>
+  <p>Read for a couple of minutes, then answer three questions. How you do decides what you get next: harder when it’s easy, another way in when it isn’t.</p>
+  <a class="button" href="/c/{{.C.ID}}/learn">Start the first capsule</a>
+  <p class="small">No sign-up.{{with .C.FreeUntil}} Free through {{date .}}.{{end}}</p>
+</section>
+{{end}}
+
+<section class="map">
+  <h2>{{if .Saved}}{{.S.Finished}} of {{.C.Count}} ideas covered{{else}}What’s on the line{{end}}</h2>
+  {{range .C.Units}}{{$any := false}}{{range .Topics}}{{if .Subs}}{{$any = true}}{{end}}{{end}}
+  {{if $any}}
+  <div class="unit">
+    {{with .Name}}<h3>{{.}}</h3>{{end}}
+    {{range .Topics}}{{if .Subs}}{{$p := $s.Progress .}}
+    <details class="station {{$p.Word}}">
+      <summary><span class="name">{{.Name}}</span><span class="state">{{if eq $p.Word "new"}}{{len .Subs}} {{if eq (len .Subs) 1}}idea{{else}}ideas{{end}}{{else}}{{$p.Word}}, {{level $p.Level}}{{end}}</span></summary>
+      <ul>{{range .Subs}}{{$b := $s.SubBest .}}<li class="{{if $s.SubAgain .}}again{{else if ge $b 0}}done{{end}}">{{.Title}}{{if $s.SubAgain .}} <em>to revisit</em>{{else if ge $b 0}} <em>{{level $b}}</em>{{end}}</li>{{end}}</ul>
+    </details>
+    {{end}}{{end}}
+  </div>
+  {{else}}{{with .Name}}<p class="later">{{.}} <em>opens later</em></p>{{end}}{{end}}
+  {{end}}
+</section>
+</div>{{end}}
